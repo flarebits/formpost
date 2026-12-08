@@ -56,7 +56,7 @@ export default {
     const missing = (form.required ?? []).filter((k) => !get(k)?.trim());
     if (missing.length) return respond(req, 400, `missing fields: ${missing.join(", ")}`, cors);
 
-    const turnstileSecret = form.turnstile === false ? undefined : form.turnstile || env.DEFAULT_TURNSTILE_SECRET;
+    const turnstileSecret = form.turnstile === false ? undefined : form.turnstile || (env as { DEFAULT_TURNSTILE_SECRET?: string }).DEFAULT_TURNSTILE_SECRET;
     if (turnstileSecret && !(await turnstileOk(turnstileSecret, get("cf-turnstile-response"), ip))) {
       return respond(req, 403, "captcha failed", cors);
     }

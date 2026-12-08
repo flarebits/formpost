@@ -16,7 +16,7 @@ export default defineConfig({
       FLAREBITS_FORMPOST: bindings.kv({ id: kv.id }),
       RATE_LIMITER: bindings.rateLimit({ namespace: rl.namespace_id, simple: { limit: rl.simple.limit, period: rl.simple.period as 10 | 60 } }),
       EMAIL: bindings.sendEmail(),
-      DEFAULT_TURNSTILE_SECRET: bindings.secret(),
+      // DEFAULT_TURNSTILE_SECRET is optional: bindings.secret() would make it required and block the first deploy.
     },
   },
 });
