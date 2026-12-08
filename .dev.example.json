@@ -1,0 +1,129 @@
+{
+  "minimal": {
+    "notify": ["pushover://shoutrrr:APP_TOKEN@USER_KEY"]
+  },
+  "all-options": {
+    "origins": ["example.com", "*.example.com", "https://app.example.com", "localhost"],
+    "notify": ["pushover://shoutrrr:APP_TOKEN@USER_KEY"],
+    "redirect": "https://example.com/thanks",
+    "subject": "New contact message",
+    "turnstile": "0x4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "honeypot": "website",
+    "required": ["name", "email", "message"],
+    "meta": false
+  },
+  "any-origin-no-turnstile": {
+    "origins": ["*"],
+    "notify": ["pushover://shoutrrr:APP_TOKEN@USER_KEY"],
+    "turnstile": false
+  },
+  "multi-target": {
+    "origins": ["localhost"],
+    "notify": [
+      "smtp://user:pass@smtp.example.com:587/?from=forms@example.com&to=me@example.com",
+      "pushover://shoutrrr:APP_TOKEN@USER_KEY/?title=Urgent+form",
+      "discord://TOKEN@123456789012345678"
+    ]
+  },
+
+  "smtp": {
+    "origins": ["localhost"],
+    "notify": ["smtp://user%40example.com:p%40ss@smtp.example.com:587/?from=forms@example.com&to=a@example.com,b+tag@example.com&auth=plain&encryption=explicittls&usestarttls=yes&subject=Contact"]
+  },
+  "smtp-implicit-tls": {
+    "origins": ["localhost"],
+    "notify": ["smtp://user:pass@smtp.example.com:465/?fromaddress=forms@example.com&toaddresses=me@example.com&encryption=implicittls&auth=login"]
+  },
+  "smtp-no-auth": {
+    "origins": ["localhost"],
+    "notify": ["smtp://relay.example.com:2525/?from=forms@example.com&to=me@example.com&auth=none&encryption=none"]
+  },
+  "cfemail": {
+    "origins": ["localhost"],
+    "notify": ["cfemail://forms@example.com/?to=me@example.com,team@example.com"]
+  },
+  "pushover": {
+    "origins": ["localhost"],
+    "notify": ["pushover://shoutrrr:APP_TOKEN@USER_KEY/?devices=phone,tablet&priority=1"]
+  },
+  "discord": {
+    "origins": ["localhost"],
+    "notify": ["discord://TOKEN@123456789012345678?thread_id=123456789012345679"]
+  },
+  "slack-webhook": {
+    "origins": ["localhost"],
+    "notify": ["slack://hook:T00000000-B00000000-XXXXXXXXXXXXXXXXXXXXXXXX@webhook"]
+  },
+  "slack-bot": {
+    "origins": ["localhost"],
+    "notify": ["slack://xoxb:1234-5678-abcdef@C0123456789"]
+  },
+  "slack-legacy": {
+    "origins": ["localhost"],
+    "notify": ["slack://T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"]
+  },
+  "teams": {
+    "origins": ["localhost"],
+    "notify": ["teams://?host=https%3A%2F%2Fprod-00.westus.logic.azure.com%3A443%2Fworkflows%2FWORKFLOW_ID%2Ftriggers%2Fmanual%2Fpaths%2Finvoke%3Fapi-version%3D2016-06-01%26sp%3D%252Ftriggers%252Fmanual%252Frun%26sv%3D1.0%26sig%3DSIG"]
+  },
+  "googlechat": {
+    "origins": ["localhost"],
+    "notify": ["googlechat://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN"]
+  },
+  "hangouts": {
+    "origins": ["localhost"],
+    "notify": ["hangouts://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN"]
+  },
+  "telegram": {
+    "origins": ["localhost"],
+    "notify": ["telegram://123456789:BOT_SECRET@telegram?chats=111111111,@mychannel,-1001234567890:42"]
+  },
+  "ntfy": {
+    "origins": ["localhost"],
+    "notify": ["ntfy:///formpost-topic"]
+  },
+  "ntfy-selfhosted": {
+    "origins": ["localhost"],
+    "notify": ["ntfy://ntfy.example.com/base/formpost-topic?token=tk_TOKEN&priority=high"]
+  },
+  "ntfy-plain-http": {
+    "origins": ["localhost"],
+    "notify": ["ntfy://ntfy.example.com:8080/formpost-topic?disabletls=yes&priority=5"]
+  },
+  "opsgenie": {
+    "origins": ["localhost"],
+    "notify": ["opsgenie:///API_KEY?priority=P3"]
+  },
+  "opsgenie-eu": {
+    "origins": ["localhost"],
+    "notify": ["opsgenie://api.eu.opsgenie.com/API_KEY?responders=team:ops,user:a@example.com,escalation:oncall,schedule:weekdays&tags=forms,web&source=formpost&priority=P1"]
+  },
+  "pagerduty": {
+    "origins": ["localhost"],
+    "notify": ["pagerduty:///INTEGRATION_KEY?severity=error&source=formpost"]
+  },
+  "generic": {
+    "origins": ["localhost"],
+    "notify": ["generic://hooks.example.com/in?token=abc"]
+  },
+  "generic-json": {
+    "origins": ["localhost"],
+    "notify": ["generic+https://user:pass@hooks.example.com/in?template=json&@X-Api-Key=KEY&$env=prod&titlekey=subject&messagekey=body&__template=passthrough"]
+  },
+  "generic-http": {
+    "origins": ["localhost"],
+    "notify": ["generic+http://hooks.example.com:8080/in?method=PUT&contenttype=text/plain"]
+  },
+  "generic-signed": {
+    "origins": ["localhost"],
+    "notify": ["generic://hooks.example.com/in?secret=whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"]
+  },
+  "whatsapp": {
+    "origins": ["localhost"],
+    "notify": ["whatsapp://ACCESS_TOKEN@105500000000000/?to=447700900000,447700900001&template=form_submission&language=en_GB"]
+  },
+  "webpush": {
+    "origins": ["localhost"],
+    "notify": ["webpush://?endpoint=https%3A%2F%2Ffcm.googleapis.com%2Ffcm%2Fsend%2FSUBSCRIPTION_ID&p256dh=P256DH_KEY&auth=AUTH_SECRET&vapidpublic=VAPID_PUBLIC&vapidprivate=VAPID_PRIVATE&vapidsubject=mailto:me@example.com"]
+  }
+}

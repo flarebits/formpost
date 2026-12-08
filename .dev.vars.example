@@ -1,0 +1,3 @@
+# Cloudflare Turnstile secret key used by forms that don't set their own `turnstile` in KV.
+# Leave empty for no default (Turnstile then only runs on forms that set one).
+DEFAULT_TURNSTILE_SECRET=

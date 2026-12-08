@@ -1,0 +1,10 @@
+{
+  "name": "formpost",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{ "binding": "FLAREBITS_FORMPOST" }],
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "730418", "simple": { "limit": 5, "period": 60 } }],
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}
