@@ -15,7 +15,7 @@ Point any HTML form or `fetch` call at `/send/<formId>`, and FormPost delivers e
 
 ## Deploy
 
-**Button:** click the button above. It creates the `FLAREBITS_FORMPOST` KV namespace and asks for `DEFAULT_TURNSTILE_SECRET`, which is optional.
+**Button:** click the button above. It creates the `FLAREBITS_FORMPOST` KV namespace on the first build. `DEFAULT_TURNSTILE_SECRET` is optional; set it afterwards in the dashboard or with `cf workers secrets update`.
 
 **Manually** (needs Node 26 and pnpm 12, uses the [`cf` CLI](https://developers.cloudflare.com/cf/)):
 
